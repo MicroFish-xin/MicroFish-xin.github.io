@@ -282,6 +282,28 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
   box-shadow: inset 0 1px 2px #fff, inset 0 -1px 2px #ffffff75, 0 12px 30px #2d517820;
 }
 .glass .entry h3 { font-weight: 650; }
+.tool-list { min-width: 0; }
+.tool-filters:not([hidden]) {
+  display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%;
+  gap: 2px; padding: 4px; margin-bottom: 18px;
+  border: 1px solid #ffffffc0; background: #ffffff54; border-radius: 22px;
+}
+.tool-filters button {
+  appearance: none; border: none; border-radius: 18px; padding: 0 clamp(9px, 1.5vw, 18px);
+  min-height: 34px; font: inherit; font-size: 14px; font-weight: 600;
+  color: var(--accent); background: transparent; cursor: pointer;
+}
+.tool-filters button:hover { background: #ffffff96; }
+.tool-filters button[aria-pressed="true"] { background: #225b9e; color: white; }
+.tool-filters button:focus-visible { outline: 2px solid #174a77; outline-offset: 1px; }
+#toolbox .tool[hidden] { display: none; }
+#toolbox .tool h3 { font-size: clamp(19px, 2vw, 22px); }
+@media (min-width: 701px) and (max-width: 860px) {
+  .glass #toolbox .entries { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) {
+  .tool-filters button { padding-inline: 7px; font-size: 13px; }
+}
 .glass .tool { color: var(--accent); text-decoration: none; }
 .glass .tool h3 { padding-right: 24px; text-decoration: underline; text-underline-offset: .22em; }
 .glass .tool h3::after { content: "↗"; position: absolute; right: 12px; top: 0; font-size: 19px; }
@@ -349,16 +371,67 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
       </section>
       <section id="toolbox" aria-labelledby="toolbox-title">
         <h2 id="toolbox-title">工具箱</h2>
-        <div class="entries">
-          <a class="entry lggc tool" href="https://lm.ikale.io/" target="_blank" rel="noopener noreferrer">
-            <h3>Dubias</h3>
-            <p class="description">开源模型指纹检测，支持粘贴回复或连接 API。</p>
-          </a>
-          <a class="entry lggc tool" href="https://lab.awaara.cn/zh/model-fingerprint/" target="_blank" rel="noopener noreferrer">
-            <h3>模型指纹在线检测</h3>
-            <p class="description">中文引导，粘贴三组数字回复即可比对，无需 API Key。</p>
-          </a>
+        <div class="tool-list">
+          <div class="tool-filters" role="group" aria-label="按用途筛选工具" hidden>
+            <button type="button" data-filter="0" aria-pressed="true">全部</button>
+            <button type="button" data-filter="1" aria-pressed="false">设计</button>
+            <button type="button" data-filter="2" aria-pressed="false">开发</button>
+            <button type="button" data-filter="3" aria-pressed="false">综合</button>
+            <button type="button" data-filter="4" aria-pressed="false">指纹</button>
+          </div>
+          <div class="entries">
+            <a class="entry lggc tool" data-group="1" href="https://intelligence.ai/?category=website" target="_blank" rel="noopener noreferrer">
+              <h3>Design Arena</h3>
+              <p class="description">在 Intelligence 生成网页，比较不同模型的配色与排版。</p>
+            </a>
+            <a class="entry lggc tool" data-group="1" href="https://arena.ai/leaderboard/code/webdev" target="_blank" rel="noopener noreferrer">
+              <h3>WebDev Arena</h3>
+              <p class="description">查看前端与全栈开发排名。访问时可能需要人机验证。</p>
+            </a>
+            <a class="entry lggc tool" data-group="2" href="https://baxbench.com/" target="_blank" rel="noopener noreferrer">
+              <h3>BaxBench</h3>
+              <p class="description">比较模型生成的后端代码能否通过功能与安全测试。</p>
+            </a>
+            <a class="entry lggc tool" data-group="2" href="https://www.swebench.com/" target="_blank" rel="noopener noreferrer">
+              <h3>SWE-bench</h3>
+              <p class="description">查看编程智能体解决真实 GitHub 项目问题的表现。</p>
+            </a>
+            <a class="entry lggc tool" data-group="3" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">
+              <h3>Terminal-Bench</h3>
+              <p class="description">比较智能体执行终端任务的成功率、成本和用量。</p>
+            </a>
+            <a class="entry lggc tool" data-group="3" href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">
+              <h3>Artificial Analysis</h3>
+              <p class="description">对比模型的综合能力、响应速度和使用价格。</p>
+            </a>
+            <a class="entry lggc tool" data-group="4" href="https://lm.ikale.io/" target="_blank" rel="noopener noreferrer">
+              <h3>Dubias</h3>
+              <p class="description">开源模型指纹检测，支持粘贴回复或连接 API。</p>
+            </a>
+            <a class="entry lggc tool" data-group="4" href="https://lab.awaara.cn/zh/model-fingerprint/" target="_blank" rel="noopener noreferrer">
+              <h3>模型指纹在线检测</h3>
+              <p class="description">中文引导，粘贴三组数字回复即可比对，无需 API Key。</p>
+            </a>
+          </div>
         </div>
+        <script>
+          (() => {
+            const filters = document.querySelector(".tool-filters");
+            const cards = document.querySelectorAll("#toolbox .tool");
+            filters.addEventListener("click", event => {
+              const button = event.target.closest("button");
+              if (!button) return;
+              const category = button.dataset.filter;
+              for (const option of filters.children) {
+                option.setAttribute("aria-pressed", String(option === button));
+              }
+              for (const card of cards) {
+                card.hidden = category !== "0" && card.dataset.group !== category;
+              }
+            });
+            filters.hidden = false;
+          })();
+        </script>
       </section>
       <section id="practice" aria-labelledby="practice-title">
         <h2 id="practice-title">实践</h2>
