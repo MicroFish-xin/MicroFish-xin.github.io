@@ -272,6 +272,33 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
 .glass .mascot-frame img { width: 100%; max-width: none; margin: 0; border-radius: 22px; }
 .glass section { scroll-margin-top: 70px; gap: 26px; }
 .glass #works { padding-top: 30px; }
+.glass .premiere {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 48% 1fr;
+  align-items: center; gap: clamp(18px, 3vw, 44px);
+  padding: 14px; border-radius: 26px; scroll-margin-top: 86px;
+  color: #fff; background: radial-gradient(ellipse at 95% 0%, #722e45, transparent 60%), #101a30;
+  border: 1px solid #ffffffc0; box-shadow: 0 14px 36px #17345e29;
+}
+.premiere video { width: 100%; height: auto; aspect-ratio: 8 / 9; display: block; border-radius: 15px; background: #090d14; }
+.film-copy { padding: 16px 12px 16px 0; min-width: 0; }
+.film-copy .kicker { color: #ffb7ab; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.film-copy h3 { font-size: clamp(30px, 3.7vw, 54px); font-weight: 800; line-height: 1.08; margin: 16px 0 10px; letter-spacing: -.04em; }
+.film-copy .subtitle { font-size: clamp(16px,1.5vw,21px); font-weight: 600; line-height: 1.5; }
+.film-copy .credits { color: #d4e4ff; margin-top: 20px; font-size: 15px; }
+.film-copy .cut { font-size: 14px; color: #b8c7dd; margin: 4px 0 22px; }
+.film-copy button { font: inherit; font-weight: 700; font-size: 15px; color: #fff; background: #c53049; cursor: pointer; border: 1px solid #ff8898; border-radius: 12px; min-height: 46px; padding: 8px 20px; }
+.film-copy button:hover { background: #ab233d; }
+.film-copy button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.film-copy a { color: #d4e4ff; font-size: 14px; margin-left: 14px; white-space: nowrap; }
+@media (max-width: 990px) {
+  .glass #works .entries { grid-template-columns: 1fr; }
+  .glass .premiere { grid-template-columns: 1fr; gap: 0; }
+  .premiere video { max-width: 460px; justify-self: center; }
+  .film-copy { padding: 18px 4px 8px; }
+  .film-copy h3 { margin: 8px 0; }
+  .film-copy .credits { margin-top: 10px; }
+  .film-copy .cut { margin-bottom: 14px; }
+}
 .glass :is(#works, #toolbox) .entries {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; max-width: none;
 }
@@ -359,6 +386,38 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
       <section id="works" aria-labelledby="works-title">
         <h2 id="works-title">作品</h2>
         <div class="entries">
+          <article class="premiere" id="ticking-away" aria-labelledby="film-title">
+            <video controls playsinline preload="none" width="1280" height="1440"
+                   poster="./assets/ticking-away.webp" src="./assets/ticking-away.mp4"
+                   aria-label="Ticking Away，上方原片，下方 AI 复刻版"></video>
+            <div class="film-copy">
+              <p class="kicker">最新作品　/　03:24</p>
+              <h3 id="film-title" lang="en">Ticking Away</h3>
+              <p class="subtitle">《无畏契约》2023 全球冠军赛宣传片复刻</p>
+              <p class="credits">Kling 4.5 × GPT-6.3 Astra</p>
+              <p class="cut">上方原片 · 下方 AI 复刻 · 非官方作品</p>
+              <button type="button" hidden>▶ 播放作品</button>
+              <a href="./assets/ticking-away.mp4" target="_blank" rel="noopener">单独打开 ↗</a>
+            </div>
+          </article>
+          <script>
+            (() => {
+              const film = document.getElementById("ticking-away");
+              const video = film.querySelector("video");
+              const toggle = film.querySelector("button");
+              toggle.hidden = false;
+              toggle.addEventListener("click", () => {
+                if (video.paused) {
+                  video.play().catch(() => {
+                    if (video.error) toggle.textContent = "请单独打开";
+                  });
+                } else video.pause();
+              });
+              video.addEventListener("play", () => { toggle.textContent = "Ⅱ 暂停播放"; });
+              video.addEventListener("pause", () => { toggle.textContent = "▶ 继续播放"; });
+              video.addEventListener("ended", () => { toggle.textContent = "↻ 重新播放"; });
+            })();
+          </script>
           <div class="entry lggc">
             <h3><a href="https://github.com/donk666-xin/campus-ai-library">Campus AI Library</a></h3>
             <p class="description">自托管校园资料库，全文检索、PDF、笔记</p>
