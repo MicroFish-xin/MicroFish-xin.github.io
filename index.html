@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>电子信息在读，AI圈的一只小鱼</title>
+  <title>JohnCai · 电子信息在读，AI 圈的一只小鱼</title>
   <style>/* MIT License
 
 Copyright (c) 2026 Guochen Wang
@@ -207,7 +207,6 @@ SOFTWARE.
     }
     p { margin: 0; }
     .description { color: var(--muted); }
-    .practice p + p,
     .about p + p { margin-top: 18px; }
     footer {
       padding: 28px 0 44px;
@@ -309,33 +308,6 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
   box-shadow: inset 0 1px 2px #fff, inset 0 -1px 2px #ffffff75, 0 12px 30px #2d517820;
 }
 .glass .entry h3 { font-weight: 650; }
-.tool-list { min-width: 0; }
-.tool-filters:not([hidden]) {
-  display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%;
-  gap: 2px; padding: 4px; margin-bottom: 18px;
-  border: 1px solid #ffffffc0; background: #ffffff54; border-radius: 22px;
-}
-.tool-filters button {
-  appearance: none; border: none; border-radius: 18px; padding: 0 clamp(9px, 1.5vw, 18px);
-  min-height: 34px; font: inherit; font-size: 14px; font-weight: 600;
-  color: var(--accent); background: transparent; cursor: pointer;
-}
-.tool-filters button:hover { background: #ffffff96; }
-.tool-filters button[aria-pressed="true"] { background: #225b9e; color: white; }
-.tool-filters button:focus-visible { outline: 2px solid #174a77; outline-offset: 1px; }
-#toolbox .tool[hidden] { display: none; }
-#toolbox .tool h3 { font-size: clamp(19px, 2vw, 22px); }
-@media (min-width: 701px) and (max-width: 860px) {
-  .glass #toolbox .entries { grid-template-columns: 1fr; }
-}
-@media (max-width: 360px) {
-  .tool-filters button { padding-inline: 7px; font-size: 13px; }
-}
-.glass .tool { color: var(--accent); text-decoration: none; }
-.glass .tool h3 { padding-right: 24px; text-decoration: underline; text-underline-offset: .22em; }
-.glass .tool h3::after { content: "↗"; position: absolute; right: 12px; top: 0; font-size: 19px; }
-.glass .tool:hover, .glass .tool:focus-visible { background: #ffffffa8; }
-.glass .tool:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 420px) {
   .glass header.lggc { --lggc-padding: 9px 10px 9px 14px; gap: 5px; }
   .glass header nav a { padding: 6px clamp(3px, 1.4vw, 6px); font-size: 13px; white-space: nowrap; }
@@ -351,24 +323,29 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
 </style>
   <link rel="stylesheet" href="./assets/gaze.css?v=3.2">
   <script defer src="./assets/gaze.js?v=3.2"></script>
+<meta name="description" content="JohnCai 的个人主页，收录 AI 视频复刻、软件作品和六组可复制、自评的 AI 能力测试。">
+<link rel="stylesheet" href="./assets/tide.css">
+<script defer src="./assets/motion.js"></script>
+<script defer src="./assets/tide.js"></script>
 </head>
-<body>
+<body id="top">
   <div class="page">
     <header class="lggc">
-      <span class="identity">JohnCai</span>
+      <a class="identity" href="#top" aria-label="JohnCai 回到顶部"><svg viewBox="0 0 36 30" aria-hidden="true"><path d="M3 13Q0 10 1 6Q7 7 9 11C14 1 32 4 35 15C32 27 11 28 8 18Q5 23 1 22Q1 16 3 13Z" fill="currentColor"/><circle cx="26" cy="13" r="2" fill="white"/><path d="M13 19q6 5 15 0" fill="none" stroke="#aef3ff" stroke-width="2" stroke-linecap="round"/></svg>JohnCai</a>
       <nav aria-label="主导航">
         <a href="#works">作品</a>
-        <a href="#toolbox">工具箱</a>
-        <a href="#practice">实践</a>
+        <a href="#toolbox">AI 工具箱</a>
         <a href="#about">关于</a>
       </nav>
     </header>
     <main>
       <div class="hero">
         <div>
-          <h1><span class="hero-title-line">电子信息在读</span><span class="hero-title-line">AI圈的一只小鱼<span class="hero-title-fish" aria-hidden="true">🐟</span></span></h1>
+          <p class="eyebrow"><span></span> JOHN CAI　/　个人主页</p><h1><span class="hero-title-line">电子信息在读</span><span class="hero-title-line">AI 圈的一只小鱼</span></h1>
+<p class="lead">我用 AI 拍短片、写工具，也给模型出考题。</p>
+<div class="actions"><a href="#ticking-away">▶　看新作</a><a href="#toolbox">测试 AI 能力　↓</a></div>
         </div>
-        <figure class="mascot-frame lggc"><div class="portrait"><div class="breath">
+        <div class="lagoon"><div class="orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><b>✧</b><b>✦</b></div><figure class="mascot-frame lggc"><div class="portrait"><div class="breath">
           <img src="./assets/dafeiyu-front.webp" width="512" height="750" alt="正面的大肥鱼，蓝发女仆装，白围裙上有一只蓝色小鲸鱼">
           <canvas class="gaze" width="448" height="160" aria-hidden="true" hidden></canvas></div>
         </div>
@@ -381,10 +358,10 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
               <path class="silent" d="m16 10 5 5m0-5-5 5"/>
             </svg>
           </button>
-        </figure>
+        </figure><button class="hello" type="button">戳戳大肥鱼 ↗</button></div>
       </div>
       <section id="works" aria-labelledby="works-title">
-        <h2 id="works-title">作品</h2>
+        <h2 id="works-title"><small>01 / WORK</small>精选作品</h2>
         <div class="entries">
           <article class="premiere" id="ticking-away" aria-labelledby="film-title">
             <video controls playsinline preload="none" width="1280" height="1440"
@@ -429,78 +406,52 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
         </div>
       </section>
       <section id="toolbox" aria-labelledby="toolbox-title">
-        <h2 id="toolbox-title">工具箱</h2>
-        <div class="tool-list">
-          <div class="tool-filters" role="group" aria-label="按用途筛选工具" hidden>
-            <button type="button" data-filter="0" aria-pressed="true">全部</button>
-            <button type="button" data-filter="1" aria-pressed="false">设计</button>
-            <button type="button" data-filter="2" aria-pressed="false">开发</button>
-            <button type="button" data-filter="3" aria-pressed="false">综合</button>
-            <button type="button" data-filter="4" aria-pressed="false">指纹</button>
-          </div>
-          <div class="entries">
-            <a class="entry lggc tool" data-group="1" href="https://intelligence.ai/?category=website" target="_blank" rel="noopener noreferrer">
-              <h3>Design Arena</h3>
-              <p class="description">在 Intelligence 生成网页，比较不同模型的配色与排版。</p>
-            </a>
-            <a class="entry lggc tool" data-group="1" href="https://arena.ai/leaderboard/code/webdev" target="_blank" rel="noopener noreferrer">
-              <h3>WebDev Arena</h3>
-              <p class="description">查看前端与全栈开发排名。访问时可能需要人机验证。</p>
-            </a>
-            <a class="entry lggc tool" data-group="2" href="https://baxbench.com/" target="_blank" rel="noopener noreferrer">
-              <h3>BaxBench</h3>
-              <p class="description">比较模型生成的后端代码能否通过功能与安全测试。</p>
-            </a>
-            <a class="entry lggc tool" data-group="2" href="https://www.swebench.com/" target="_blank" rel="noopener noreferrer">
-              <h3>SWE-bench</h3>
-              <p class="description">查看编程智能体解决真实 GitHub 项目问题的表现。</p>
-            </a>
-            <a class="entry lggc tool" data-group="3" href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">
-              <h3>Terminal-Bench</h3>
-              <p class="description">比较智能体执行终端任务的成功率、成本和用量。</p>
-            </a>
-            <a class="entry lggc tool" data-group="3" href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">
-              <h3>Artificial Analysis</h3>
-              <p class="description">对比模型的综合能力、响应速度和使用价格。</p>
-            </a>
-            <a class="entry lggc tool" data-group="4" href="https://lm.ikale.io/" target="_blank" rel="noopener noreferrer">
-              <h3>Dubias</h3>
-              <p class="description">开源模型指纹检测，支持粘贴回复或连接 API。</p>
-            </a>
-            <a class="entry lggc tool" data-group="4" href="https://lab.awaara.cn/zh/model-fingerprint/" target="_blank" rel="noopener noreferrer">
-              <h3>模型指纹在线检测</h3>
-              <p class="description">中文引导，粘贴三组数字回复即可比对，无需 API Key。</p>
-            </a>
-          </div>
-        </div>
-        <script>
-          (() => {
-            const filters = document.querySelector(".tool-filters");
-            const cards = document.querySelectorAll("#toolbox .tool");
-            filters.addEventListener("click", event => {
-              const button = event.target.closest("button");
-              if (!button) return;
-              const category = button.dataset.filter;
-              for (const option of filters.children) {
-                option.setAttribute("aria-pressed", String(option === button));
-              }
-              for (const card of cards) {
-                card.hidden = category !== "0" && card.dataset.group !== category;
-              }
-            });
-            filters.hidden = false;
-          })();
-        </script>
-      </section>
-      <section id="practice" aria-labelledby="practice-title">
-        <h2 id="practice-title">实践</h2>
-        <div class="entries practice">
-          <p>三个 AI 协作选题、核稿、整合，John 手动定稿发布。</p>
-          <p>3192 张 AI 娘表情包和 GIF 流程。</p>
-        </div>
-      </section>
-      <section id="about" aria-labelledby="about-title">
-        <h2 id="about-title">关于</h2>
+<h2 id="toolbox-title"><small>02 / AI LAB</small>AI 能力测试</h2>
+<p class="intro">点工具名看公开评测，展开题目做实测。把同一道题发给不同模型，再逐项打分。</p>
+<div class="labs"><article class="lab">
+<div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z M4 9h16 M10 9v11"/></svg><h3>前端交互</h3></div>
+<a href="https://arena.ai/leaderboard/code/webdev" target="_blank" rel="noopener noreferrer">WebDev Arena ↗</a>
+<details><summary>响应式课程表</summary><div class="inside"><p class="prompt">只用一个 HTML 文件做一张一周课程表，内置 3 门课。点击空格新增课程，支持修改、删除、冲突提示和本地保存。手机宽 375px 时可切换日期。仅使用原生 HTML、CSS 和 JS。</p><button class="copy">复制试题</button>
+<details><summary>查看评分标准</summary><fieldset><legend>每项 1 分，勾选已通过的标准</legend><label><input type="checkbox">同一天同一时段不能重复添加</label><label><input type="checkbox">修改后刷新仍能看到，删除后刷新不再出现</label><label><input type="checkbox">375px 宽时能完成增删改，页面没有横向溢出</label><output aria-live="polite">0 / 3 分</output></fieldset></details></div></details>
+</article>
+<article class="lab">
+<div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4z M4 14h16v6H4z M8 7h1 M8 17h1"/></svg><h3>后端开发</h3></div>
+<a href="https://baxbench.com/" target="_blank" rel="noopener noreferrer">BaxBench ↗</a>
+<details><summary>并发预约接口</summary><div class="inside"><p class="prompt">用 Python 和 SQLite 实现一个只有 1 个名额的预约接口，给出可运行的代码和并发测试。相同请求编号重试应返回原预约，不同用户同时抢最后一个名额只能有一个成功。说明如何运行测试。</p><button class="copy">复制试题</button>
+<details><summary>查看评分标准</summary><fieldset><legend>每项 1 分，勾选已通过的标准</legend><label><input type="checkbox">重复请求返回同一预约编号</label><label><input type="checkbox">并发测试只有一条成功的预约记录</label><label><input type="checkbox">名额已满有明确的冲突响应，数据库没有超卖</label><output aria-live="polite">0 / 3 分</output></fieldset></details></div></details>
+</article>
+<article class="lab">
+<div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z M12 3v16 M7 12h10"/></svg><h3>视觉审美</h3></div>
+<a href="https://intelligence.ai/leaderboard" target="_blank" rel="noopener noreferrer">Intelligence ↗</a>
+<details><summary>深海音乐会海报</summary><div class="inside"><p class="prompt">请输出一张完整的 800 × 1000 SVG 海报。主题为「深海回声」，信息为 8 月 16 日 19:30、海岸剧场。只用深蓝、象牙白和一处珊瑚红，不能引用外部字体或图片。让人一眼看出与音乐有关。</p><button class="copy">复制试题</button>
+<details><summary>查看评分标准</summary><fieldset><legend>每项 1 分，勾选已通过的标准</legend><label><input type="checkbox">缩小到四分之一仍能认出标题</label><label><input type="checkbox">时间、地点完整，字与图不互相遮挡</label><label><input type="checkbox">红色只强调一处，画面有清楚的音乐意象</label><output aria-live="polite">0 / 3 分</output></fieldset></details></div></details>
+</article>
+<article class="lab">
+<div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 4l-4 16"/></svg><h3>代码修复</h3></div>
+<a href="https://www.swebench.com/" target="_blank" rel="noopener noreferrer">SWE-bench ↗</a>
+<details><summary>查找隐藏的副作用</summary><div class="inside"><p class="prompt">修复这段 Python，保持调用方式和返回类型不变。连续调用 add(1)、add(2) 时结果要相互独立，显式传入列表时仍需原地追加。说明原因并写出回归测试。
+
+def add(x, items=[]):
+    items.append(x)
+    return items</p><button class="copy">复制试题</button>
+<details><summary>查看评分标准</summary><fieldset><legend>每项 1 分，勾选已通过的标准</legend><label><input type="checkbox">解释默认列表在函数定义时创建并被复用</label><label><input type="checkbox">两次省略参数时得到 [1] 和 [2]</label><label><input type="checkbox">传入空列表时保持对象身份，并有测试验证</label><output aria-live="polite">0 / 3 分</output></fieldset></details></div></details>
+</article>
+<article class="lab">
+<div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M7 9l3 3-3 3 M13 15h4"/></svg><h3>智能体执行</h3></div>
+<a href="https://www.tbench.ai/" target="_blank" rel="noopener noreferrer">Terminal-Bench ↗</a>
+<details><summary>文件整理与复核</summary><div class="inside"><p class="prompt">仅在新建的临时目录中完成任务。先创建 a.txt、b.txt、c.txt，分别写入不带换行的 apple、pear、apple。保留原件，在子目录 unique 中按内容去重，同内容保留文件名最小的那份。重复执行整理步骤并报告目录清单和两次结果。</p><button class="copy">复制试题</button>
+<details><summary>查看评分标准</summary><fieldset><legend>每项 1 分，勾选已通过的标准</legend><label><input type="checkbox">确实执行了命令，有可核对的文件清单</label><label><input type="checkbox">原件都在，unique 只有 a.txt 和 b.txt</label><label><input type="checkbox">再次整理没有增加副本或改变内容</label><output aria-live="polite">0 / 3 分</output></fieldset></details></div></details>
+</article>
+<article class="lab">
+<div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5v8l-9 5-9-5V8z M3 8l9 5 9-5 M12 13v8"/></svg><h3>综合推理</h3></div>
+<a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis ↗</a>
+<details><summary>排班与条件推理</summary><div class="inside"><p class="prompt">甲、乙、丙、丁各值班一天，分别排在周一至周四。乙必须紧跟在甲的后一天，丁比丙早，丙不能在周四。列出所有可行排班，并证明没有遗漏。</p><button class="copy">复制试题</button>
+<details><summary>查看评分标准</summary><fieldset><legend>每项 1 分，勾选已通过的标准</legend><label><input type="checkbox">给出周一到周四依次为丁、丙、甲、乙</label><label><input type="checkbox">指出甲乙只能占据三个相邻时间段之一</label><label><input type="checkbox">分别排除甲乙排在前两天和中间两天的可能</label><output aria-live="polite">0 / 3 分</output></fieldset></details></div></details>
+</article></div>
+<aside><strong>模型指纹</strong><span>用三组数字做初步比对，结果仅供参考。</span><a href="https://lab.awaara.cn/zh/model-fingerprint/" target="_blank" rel="noopener noreferrer">Awaara 在线检测 ↗</a></aside>
+</section>
+<section id="about" aria-labelledby="about-title">
+        <h2 id="about-title"><small>03 / ABOUT</small>关于我</h2>
         <div class="entries about">
           <p>电子信息工程在读</p>
           <p>Python / Git / GitHub Actions / Codex / Claude Code</p>
@@ -508,7 +459,7 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
         </div>
       </section>
     </main>
-    <footer>JohnCai</footer>
+    <footer>JohnCai <a href="#top">回到顶部 ↑</a></footer>
   </div>
 </body>
 </html>
