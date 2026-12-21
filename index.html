@@ -329,6 +329,38 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
 <script defer src="./assets/tide.js"></script>
 <link rel="stylesheet" href="./assets/portfolio.css?v=2">
 <script defer src="./assets/portfolio.js"></script>
+<style>
+#ticking-away{grid-template-columns:clamp(190px,24vw,272px) minmax(0,1fr);gap:clamp(12px,3vw,40px);padding:10px clamp(16px,4vw,52px);border-radius:24px}
+#ticking-away video{justify-self:center;width:182px;max-width:100%;object-fit:contain;border-radius:12px}
+#ticking-away video:fullscreen{width:100%;height:100%;border-radius:0}
+#ticking-away .film-copy{padding:0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#ticking-away h3{font-size:30px;margin:6px 0 10px}
+#ticking-away .subtitle{font-size:15px}
+#ticking-away .credits,#ticking-away .cut{font-size:13px;line-height:1.5;margin:5px 0 0}
+.film-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#ticking-away button{font-size:14px;min-height:40px;padding:6px 14px;white-space:nowrap}
+#ticking-away a{margin:0;font-size:13px}
+@media(max-width:970px){
+ #ticking-away .film-copy{flex-direction:column;align-items:start;gap:10px}
+ #ticking-away h3{font-size:25px;margin:4px 0 6px}
+}
+@media(max-width:700px){
+ #ticking-away{grid-template-columns:40% minmax(0,1fr);gap:12px;padding:12px;border-radius:18px}
+ #ticking-away h3{font-size:clamp(17px,5.4vw,24px)}
+ #ticking-away .kicker{font-size:10px;letter-spacing:.03em}
+ #ticking-away .subtitle{font-size:13px;line-height:1.4}
+ #ticking-away .credits,#ticking-away .cut{font-size:11px;margin-top:3px;line-height:1.4}
+ .film-actions{gap:8px}
+ #ticking-away button{font-size:12px;min-height:34px;padding:5px 9px}
+ #ticking-away a{font-size:12px}
+}
+@media(max-width:370px){
+ #ticking-away{gap:8px;padding:9px}
+ #ticking-away .credits,#ticking-away .cut{font-size:10px}
+ #ticking-away a{font-size:0}
+ #ticking-away a:after{content:'↗';font-size:17px;padding:6px}
+}
+</style>
 </head>
 <body id="top">
   <div class="page">
@@ -391,14 +423,14 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
             <video controls playsinline preload="none" width="1280" height="1440"
                    poster="./assets/ticking-away.webp" src="./assets/ticking-away.mp4"
                    aria-label="Ticking Away，上方原片，下方 AI 复刻版"></video>
-            <div class="film-copy">
+            <div class="film-copy"><div>
               <p class="kicker">最新作品　/　03:24</p>
               <h3 id="film-title" lang="en" role="heading" aria-level="4">Ticking Away</h3>
               <p class="subtitle">《无畏契约》2023 全球冠军赛宣传片复刻</p>
               <p class="credits">Kling 4.5 × GPT-6.3 Astra</p>
-              <p class="cut">上方原片 · 下方 AI 复刻 · 非官方作品</p>
-              <button type="button" hidden>▶ 播放作品</button>
-              <a href="./assets/ticking-away.mp4" target="_blank" rel="noopener">单独打开 ↗</a>
+              <p class="cut">上原片 · 下复刻 · 非官方作品</p>
+              </div><div class="film-actions"><button type="button" hidden>▶ 播放作品</button>
+              <a href="./assets/ticking-away.mp4" aria-label="单独打开动画" target="_blank" rel="noopener">单独打开 ↗</a></div>
             </div>
           </article>
           <script>
