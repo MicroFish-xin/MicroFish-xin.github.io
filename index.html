@@ -323,10 +323,12 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
 </style>
   <link rel="stylesheet" href="./assets/gaze.css?v=3.2">
   <script defer src="./assets/gaze.js?v=3.2"></script>
-<meta name="description" content="JohnCai 的个人主页，收录 AI 视频复刻、软件作品和六组可复制、自评的 AI 能力测试。">
+<meta name="description" content="JohnCai 的个人主页，收录 3D 角色建模、AI 视频复刻、软件作品和六组可复制、自评的 AI 能力测试。">
 <link rel="stylesheet" href="./assets/tide.css">
 <script defer src="./assets/motion.js"></script>
 <script defer src="./assets/tide.js"></script>
+<link rel="stylesheet" href="./assets/portfolio.css">
+<script defer src="./assets/portfolio.js"></script>
 </head>
 <body id="top">
   <div class="page">
@@ -342,7 +344,7 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
       <div class="hero">
         <div>
           <p class="eyebrow"><span></span> JOHN CAI　/　个人主页</p><h1><span class="hero-title-line">电子信息在读</span><span class="hero-title-line">AI 圈的一只小鱼</span></h1>
-<p class="lead">我用 AI 拍短片、写工具，也给模型出考题。</p>
+<p class="lead">我做 3D 建模、拍短片、写工具，也给 AI 出考题。</p>
 <div class="actions"><a href="#ticking-away">▶　看新作</a><a href="#toolbox">测试 AI 能力　↓</a></div>
         </div>
         <div class="lagoon"><div class="orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><b>✧</b><b>✦</b></div><figure class="mascot-frame lggc"><div class="portrait"><div class="breath">
@@ -361,7 +363,29 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
         </figure><button class="hello" type="button">戳戳大肥鱼 ↗</button></div>
       </div>
       <section id="works" aria-labelledby="works-title">
-        <h2 id="works-title"><small>01 / WORK</small>精选作品</h2>
+        <h2 id="works-title"><small>01 / WORK</small>个人作品</h2>
+        <div class="work-links" role="group" aria-label="作品分类">
+          <a href="#models">3D 建模</a><a href="#animation">动画</a><a href="#projects">开发项目</a>
+        </div>
+        <div id="models" class="collection">
+          <h3 class="category">3D 建模</h3>
+          <article class="model-card">
+            <a class="cover" href="./assets/dafeiyu.html" data-viewer aria-label="打开大肥鱼互动模型"><img loading="lazy" src="./assets/dafeiyu-model.webp" alt="大肥鱼精修版的立体造型"></a>
+            <div class="model-info">
+              <p class="model-tag">THREE.JS　 /　角色建模</p>
+              <h4>大肥鱼</h4>
+              <p>把主页里的蓝发小鱼做成了 3D 模型。转到背面看看尾鳍，拉近一点，还能看到围裙上的小鲸鱼刺绣。</p>
+              <a class="open-model" data-viewer href="./assets/dafeiyu.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>查看 3D 模型</a>
+              <a class="separate" href="./assets/dafeiyu.html" target="_blank" rel="noopener">单独打开 ↗</a>
+            </div>
+          </article>
+        </div>
+        <dialog id="viewer" aria-label="大肥鱼 3D 模型">
+          <div class="viewer-top"><span>拖动旋转 · 滚轮或双指缩放</span><button type="button" autofocus>关闭 ×</button></div>
+          <div class="viewport"></div>
+        </dialog>
+        <div id="animation" class="collection">
+        <h3 class="category">动画</h3>
         <div class="entries">
           <article class="premiere" id="ticking-away" aria-labelledby="film-title">
             <video controls playsinline preload="none" width="1280" height="1440"
@@ -369,7 +393,7 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
                    aria-label="Ticking Away，上方原片，下方 AI 复刻版"></video>
             <div class="film-copy">
               <p class="kicker">最新作品　/　03:24</p>
-              <h3 id="film-title" lang="en">Ticking Away</h3>
+              <h3 id="film-title" lang="en" role="heading" aria-level="4">Ticking Away</h3>
               <p class="subtitle">《无畏契约》2023 全球冠军赛宣传片复刻</p>
               <p class="credits">Kling 4.5 × GPT-6.3 Astra</p>
               <p class="cut">上方原片 · 下方 AI 复刻 · 非官方作品</p>
@@ -395,14 +419,20 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
               video.addEventListener("ended", () => { toggle.textContent = "↻ 重新播放"; });
             })();
           </script>
+        </div>
+        </div>
+        <div id="projects" class="collection">
+        <h3 class="category">开发项目</h3>
+        <div class="entries">
           <div class="entry lggc">
-            <h3><a href="https://github.com/donk666-xin/campus-ai-library">Campus AI Library</a></h3>
+            <h3 aria-level="4"><a href="https://github.com/donk666-xin/campus-ai-library">Campus AI Library</a></h3>
             <p class="description">自托管校园资料库，全文检索、PDF、笔记</p>
           </div>
           <div class="entry lggc">
-            <h3><a href="https://github.com/donk666-xin/ai-sales-crm">AI Sales CRM</a></h3>
+            <h3 aria-level="4"><a href="https://github.com/donk666-xin/ai-sales-crm">AI Sales CRM</a></h3>
             <p class="description">本地 CRM，Excel 导出、AI 分析</p>
           </div>
+        </div>
         </div>
       </section>
       <section id="toolbox" aria-labelledby="toolbox-title">
