@@ -6,9 +6,13 @@
   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
   e.preventDefault();
   document.querySelector('#ticking-away video').pause();
+  const card=link.closest('.model-card');
+  const name=card.querySelector('h4').textContent;
+  dialog.setAttribute('aria-label',name+' 3D 模型');
+  mount.style.backgroundImage=getComputedStyle(card.querySelector('.model-preview')).backgroundImage;
   dialog.showModal();
   const frame=document.createElement('iframe');
-  frame.title='大肥鱼交互展示';
+  frame.title=name+'交互展示';
   frame.allowFullscreen=true;
   frame.src=link.href;
   mount.replaceChildren(frame);

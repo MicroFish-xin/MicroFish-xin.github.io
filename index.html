@@ -327,8 +327,8 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
 <link rel="stylesheet" href="./assets/tide.css">
 <script defer src="./assets/motion.js"></script>
 <script defer src="./assets/tide.js"></script>
-<link rel="stylesheet" href="./assets/portfolio.css?v=2">
-<script defer src="./assets/portfolio.js"></script>
+<link rel="stylesheet" href="./assets/portfolio.css?v=3">
+<script defer src="./assets/portfolio.js?v=3"></script>
 <style>
 #ticking-away{grid-template-columns:clamp(190px,24vw,272px) minmax(0,1fr);gap:clamp(12px,3vw,40px);padding:10px clamp(16px,4vw,52px);border-radius:24px}
 #ticking-away video{justify-self:center;width:182px;max-width:100%;object-fit:contain;border-radius:12px}
@@ -400,6 +400,7 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
         </div>
         <div id="models" class="collection">
           <h3 class="category">3D 建模</h3>
+          <div class="model-grid">
           <article class="model-card">
             <iframe class="model-preview" title="大肥鱼 3D 模型，拖动旋转" loading="lazy" src="./assets/dafeiyu.html?clean&amp;inline&amp;ss=1.65"></iframe>
             <div class="model-info">
@@ -410,8 +411,19 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
               <a class="separate" href="./assets/dafeiyu.html" target="_blank" rel="noopener">单独打开 ↗</a></div>
             </div>
           </article>
+          <article class="model-card lavender" id="gpt-girl">
+            <iframe class="model-preview" title="GPT 娘 3D 模型，拖动旋转" loading="lazy" src="./assets/gpt-girl.html?clean&amp;inline&amp;ss=1.65"></iframe>
+            <div class="model-info">
+              <div><p class="model-tag">THREE.JS　 /　白紫版</p>
+              <h4>GPT 娘</h4>
+              <p class="model-hint">↔ 左右拖动旋转<span class="more-hint"> · 双击复位</span></p></div><div class="model-actions">
+              <a class="open-model" data-viewer href="./assets/gpt-girl.html"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>放大查看</a>
+              <a class="separate" href="./assets/gpt-girl.html" target="_blank" rel="noopener">单独打开 ↗</a></div>
+            </div>
+          </article>
+          </div>
         </div>
-        <dialog id="viewer" aria-label="大肥鱼 3D 模型">
+        <dialog id="viewer" aria-label="3D 模型">
           <div class="viewer-top"><span>拖动旋转 · 滚轮或双指缩放</span><button type="button" autofocus>关闭 ×</button></div>
           <div class="viewport"></div>
         </dialog>
