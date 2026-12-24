@@ -331,15 +331,14 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
 <script defer src="./assets/portfolio.js?v=3"></script>
 <style>
 #ticking-away{grid-template-columns:clamp(190px,24vw,272px) minmax(0,1fr);gap:clamp(12px,3vw,40px);padding:10px clamp(16px,4vw,52px);border-radius:24px}
-#ticking-away video{justify-self:center;width:182px;max-width:100%;object-fit:contain;border-radius:12px}
-#ticking-away video:fullscreen{width:100%;height:100%;border-radius:0}
+
 #ticking-away .film-copy{padding:0;display:flex;align-items:center;justify-content:space-between;gap:16px}
 #ticking-away h3{font-size:30px;margin:6px 0 10px}
 #ticking-away .subtitle{font-size:15px}
 #ticking-away .credits,#ticking-away .cut{font-size:13px;line-height:1.5;margin:5px 0 0}
 .film-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-#ticking-away button{font-size:14px;min-height:40px;padding:6px 14px;white-space:nowrap}
-#ticking-away a{margin:0;font-size:13px}
+#ticking-away .film-actions button{font-size:14px;min-height:40px;padding:6px 14px;white-space:nowrap}
+#ticking-away .film-actions a{margin:0;font-size:13px}
 @media(max-width:970px){
  #ticking-away .film-copy{flex-direction:column;align-items:start;gap:10px}
  #ticking-away h3{font-size:25px;margin:4px 0 6px}
@@ -351,16 +350,18 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
  #ticking-away .subtitle{font-size:13px;line-height:1.4}
  #ticking-away .credits,#ticking-away .cut{font-size:11px;margin-top:3px;line-height:1.4}
  .film-actions{gap:8px}
- #ticking-away button{font-size:12px;min-height:34px;padding:5px 9px}
- #ticking-away a{font-size:12px}
+ #ticking-away .film-actions button{font-size:12px;min-height:34px;padding:5px 9px}
+ #ticking-away .film-actions a{font-size:12px}
 }
 @media(max-width:370px){
  #ticking-away{gap:8px;padding:9px}
  #ticking-away .credits,#ticking-away .cut{font-size:10px}
- #ticking-away a{font-size:0}
- #ticking-away a:after{content:'↗';font-size:17px;padding:6px}
+ #ticking-away .film-actions a{font-size:0}
+ #ticking-away .film-actions a:after{content:'↗';font-size:17px;padding:6px}
 }
 </style>
+<link rel="stylesheet" href="./assets/cinema.css">
+<script defer src="./assets/cinema.js"></script>
 </head>
 <body id="top">
   <div class="page">
@@ -431,9 +432,7 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
         <h3 class="category">动画</h3>
         <div class="entries">
           <article class="premiere" id="ticking-away" aria-labelledby="film-title">
-            <video controls playsinline preload="none" width="1280" height="1440"
-                   poster="./assets/ticking-away.webp" src="./assets/ticking-away.mp4"
-                   aria-label="Ticking Away，上方原片，下方 AI 复刻版"></video>
+            <a class="film-poster" href="./assets/stacked-45.mp4" aria-label="放大播放 Ticking Away"><img src="./assets/stacked-45.webp" alt="上方原片，下方 AI 复刻" width="1280" height="1440" loading="lazy"></a>
             <div class="film-copy"><div>
               <p class="kicker">最新作品　/　03:24</p>
               <h3 id="film-title" lang="en" role="heading" aria-level="4">Ticking Away</h3>
@@ -441,27 +440,20 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
               <p class="credits">Kling 4.5 × GPT-6.3 Astra</p>
               <p class="cut">上原片 · 下复刻 · 非官方作品</p>
               </div><div class="film-actions"><button type="button" hidden>▶ 播放作品</button>
-              <a href="./assets/ticking-away.mp4" aria-label="单独打开动画" target="_blank" rel="noopener">单独打开 ↗</a></div>
+              <a href="./assets/stacked-45.mp4" aria-label="单独打开动画" target="_blank" rel="noopener">单独打开 ↗</a></div>
             </div>
+            <dialog id="cinema" aria-label="Ticking Away 上下对比">
+              <div class="cinema-head"><strong>Ticking Away</strong><button type="button" autofocus data-close>关闭 ×</button></div>
+              <video playsinline preload="none" poster="./assets/stacked-45.webp" src="./assets/stacked-45.mp4" aria-label="上方原片，下方 AI 复刻版"></video>
+              <div class="cinema-bar">
+                <button type="button" data-play>播放</button>
+                <input type="range" min="0" max="204" value="0" step="0.1" aria-label="视频进度">
+                <span class="clock">0:00 / 3:24</span>
+                <button type="button" data-mute>静音</button>
+                <button type="button" data-full>全屏</button>
+              </div>
+            </dialog>
           </article>
-          <script>
-            (() => {
-              const film = document.getElementById("ticking-away");
-              const video = film.querySelector("video");
-              const toggle = film.querySelector("button");
-              toggle.hidden = false;
-              toggle.addEventListener("click", () => {
-                if (video.paused) {
-                  video.play().catch(() => {
-                    if (video.error) toggle.textContent = "请单独打开";
-                  });
-                } else video.pause();
-              });
-              video.addEventListener("play", () => { toggle.textContent = "Ⅱ 暂停播放"; });
-              video.addEventListener("pause", () => { toggle.textContent = "▶ 继续播放"; });
-              video.addEventListener("ended", () => { toggle.textContent = "↻ 重新播放"; });
-            })();
-          </script>
         </div>
         </div>
         <div id="projects" class="collection">
