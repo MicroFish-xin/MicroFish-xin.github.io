@@ -360,8 +360,8 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
  #ticking-away .film-actions a:after{content:'↗';font-size:17px;padding:6px}
 }
 </style>
-<link rel="stylesheet" href="./assets/cinema.css">
-<script defer src="./assets/cinema.js"></script>
+<link rel="stylesheet" href="./assets/cinema.css?v=3">
+<script defer src="./assets/cinema.js?v=3"></script>
 </head>
 <body id="top">
   <div class="page">
@@ -377,7 +377,7 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
       <div class="hero">
         <div>
           <p class="eyebrow"><span></span> JOHN CAI　/　个人主页</p><h1><span class="hero-title-line">电子信息在读</span><span class="hero-title-line">AI 圈的一只小鱼</span></h1>
-<div class="actions"><a href="#ticking-away">▶　看新作</a><a href="#toolbox">测试 AI 能力　↓</a></div>
+<div class="actions"><a href="#blue-v">▶　看新作</a><a href="#toolbox">测试 AI 能力　↓</a></div>
         </div>
         <div class="lagoon"><div class="orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><b>✧</b><b>✦</b></div><figure class="mascot-frame lggc"><div class="portrait"><div class="breath">
           <img src="./assets/dafeiyu-front.webp" width="512" height="750" alt="正面的大肥鱼，蓝发女仆装，白围裙上有一只蓝色小鲸鱼">
@@ -431,10 +431,52 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
         <div id="animation" class="collection">
         <h3 class="category">动画</h3>
         <div class="entries">
+          <div class="short-pair">
+<article class="short-film" id="blue-v" aria-labelledby="blue-v-title">
+ <a class="film-poster" href="./assets/blue-v.mp4" aria-label="放大播放蓝V出逃"><img src="./assets/blue-v.webp" alt="蓝V出逃剧照" width="1080" height="1440" loading="lazy"></a>
+ <div class="film-copy">
+ <p class="kicker">角色动画　/　00:23</p>
+ <h4 id="blue-v-title">蓝V出逃</h4>
+ <p class="short-note">小 GPT 和一枚逃跑的蓝 V</p>
+ <div class="film-actions"><button type="button" hidden>▶ 播放作品</button><a href="./assets/blue-v.mp4" aria-label="单独打开蓝V出逃" target="_blank" rel="noopener">单独打开 ↗</a></div>
+ </div>
+ <dialog class="cinema" id="cinema-blue-v" aria-label="蓝V出逃">
+              <div class="cinema-head"><strong>蓝V出逃</strong><button type="button" autofocus data-close>关闭 ×</button></div>
+              <video playsinline preload="none" poster="./assets/blue-v.webp" src="./assets/blue-v.mp4" aria-label="蓝V出逃"></video>
+              <div class="cinema-bar">
+                <button type="button" data-play>播放</button>
+                <input type="range" min="0" max="22.5" value="0" step="0.1" aria-label="视频进度">
+                <span class="clock">0:00 / 0:23</span>
+                <button type="button" data-mute>静音</button>
+                <button type="button" data-full>全屏</button>
+              </div>
+            </dialog>
+</article>
+<article class="short-film" id="miami" aria-labelledby="miami-title">
+ <a class="film-poster" href="./assets/miami.mp4" aria-label="放大播放迈阿密不下雪"><img src="./assets/miami.webp" alt="迈阿密不下雪剧照" width="1920" height="1080" loading="lazy"></a>
+ <div class="film-copy">
+ <p class="kicker">氛围短片　/　00:25</p>
+ <h4 id="miami-title">迈阿密不下雪</h4>
+ <p class="short-note">No Snow in Miami · Bossa</p>
+ <div class="film-actions"><button type="button" hidden>▶ 播放作品</button><a href="./assets/miami.mp4" aria-label="单独打开迈阿密不下雪" target="_blank" rel="noopener">单独打开 ↗</a></div>
+ </div>
+ <dialog class="cinema" id="cinema-miami" aria-label="迈阿密不下雪">
+              <div class="cinema-head"><strong>迈阿密不下雪</strong><button type="button" autofocus data-close>关闭 ×</button></div>
+              <video playsinline preload="none" poster="./assets/miami.webp" src="./assets/miami.mp4" aria-label="迈阿密不下雪"></video>
+              <div class="cinema-bar">
+                <button type="button" data-play>播放</button>
+                <input type="range" min="0" max="25" value="0" step="0.1" aria-label="视频进度">
+                <span class="clock">0:00 / 0:25</span>
+                <button type="button" data-mute>静音</button>
+                <button type="button" data-full>全屏</button>
+              </div>
+            </dialog>
+</article>
+</div>
           <article class="premiere" id="ticking-away" aria-labelledby="film-title">
             <a class="film-poster" href="./assets/stacked-45.mp4" aria-label="放大播放 Ticking Away"><img src="./assets/stacked-45.webp" alt="上方原片，下方 AI 复刻" width="1280" height="1440" loading="lazy"></a>
             <div class="film-copy"><div>
-              <p class="kicker">最新作品　/　03:24</p>
+              <p class="kicker">上下对比　/　03:24</p>
               <h3 id="film-title" lang="en" role="heading" aria-level="4">Ticking Away</h3>
               <p class="subtitle">《无畏契约》2023 全球冠军赛宣传片复刻</p>
               <p class="credits">Kling 4.5 × GPT-6.3 Astra</p>
@@ -442,7 +484,7 @@ html.glass { --paper: #e8f1fa; --ink: #102842; --muted: #425a74; --accent: #194b
               </div><div class="film-actions"><button type="button" hidden>▶ 播放作品</button>
               <a href="./assets/stacked-45.mp4" aria-label="单独打开动画" target="_blank" rel="noopener">单独打开 ↗</a></div>
             </div>
-            <dialog id="cinema" aria-label="Ticking Away 上下对比">
+            <dialog class="cinema" id="cinema" aria-label="Ticking Away 上下对比">
               <div class="cinema-head"><strong>Ticking Away</strong><button type="button" autofocus data-close>关闭 ×</button></div>
               <video playsinline preload="none" poster="./assets/stacked-45.webp" src="./assets/stacked-45.mp4" aria-label="上方原片，下方 AI 复刻版"></video>
               <div class="cinema-bar">
